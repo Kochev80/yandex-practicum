@@ -31,8 +31,8 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <returns>Найденное событие с <paramref name="id"/> (<see langword="404"/> - не найдено)</returns>
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(EventEntity), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public ActionResult<EventEntity> GetById(Guid id)
     {
         var oneEvent = eventService.GetById(id);
@@ -50,7 +50,7 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <returns></returns>
     [HttpPost]
     [ProducesResponseType(typeof(EventEntity), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public ActionResult<EventEntity> Add(EventDto newEvent)
     {
         var createdEvent = newEvent.ToEntity();
@@ -69,8 +69,8 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <returns></returns>
     [HttpPut("{id}")]
     [ProducesResponseType(typeof(EventEntity), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public ActionResult<EventEntity> Update(Guid id, EventDto newEvent)
     {
         var updatedEvent = eventService.Update(id, newEvent.ToEntity());
@@ -88,8 +88,8 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <returns></returns>
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public ActionResult Delete(Guid id)
     {
         if (!eventService.Delete(id))
