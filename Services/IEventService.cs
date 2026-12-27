@@ -10,17 +10,17 @@ public interface IEventService
     /// <summary>
     /// Создание события
     /// </summary>
-    /// <param name="eventItem">Данные создаваемого события</param>
+    /// <param name="item">Данные создаваемого события</param>
     /// <returns>Созданное событие с присвоенным ID</returns>
-    public Event Add(Event eventItem);
+    public EventEntity Add(EventEntity item);
 
     /// <summary>
     /// Обновление события
     /// </summary>
     /// <param name="id">ID обновляемого события</param>
-    /// <param name="eventItem">Данные обновленного события</param>
+    /// <param name="item">Данные обновленного события</param>
     /// <returns>Обновленное событие с <paramref name="id"/> (<see langword="null"/> - не найдено)</returns>
-    public Event? Update(Guid id, Event eventItem);
+    public EventEntity? Update(Guid id, EventEntity item);
 
     /// <summary>
     /// Удаление события
@@ -34,11 +34,11 @@ public interface IEventService
     /// </summary>
     /// <param name="id">ID искомого события</param>
     /// <returns>Найденное событие с <paramref name="id"/> (<see langword="null"/> - не найдено)</returns>
-    public Event? GetById(Guid id);
+    public EventEntity? GetById(Guid id);
     
     /// <summary>
     /// Получение всех событий
     /// </summary>
     /// <returns>Массив Event[]</returns>
-    public IReadOnlyList<Event> GetAll();
+    public IReadOnlyList<EventEntity> GetAll();
 }

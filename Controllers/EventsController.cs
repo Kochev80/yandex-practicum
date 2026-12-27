@@ -19,7 +19,7 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <returns>Массив Event[]</returns>
     /// <response code="200">Массив Event[]</response>
     [HttpGet]
-    public ActionResult<IReadOnlyList<Event>> GetAll()
+    public ActionResult<IReadOnlyList<EventEntity>> GetAll()
     {
         return Ok(eventService.GetAll());
     }
@@ -30,10 +30,10 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <param name="id">ID искомого события</param>
     /// <returns>Найденное событие с <paramref name="id"/> (<see langword="404"/> - не найдено)</returns>
     [HttpGet("{id}")]
-    [ProducesResponseType(typeof(Event), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(EventEntity), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<Event> GetById(Guid id)
+    public ActionResult<EventEntity> GetById(Guid id)
     {
         var oneEvent = eventService.GetById(id);
         if (oneEvent == null)
@@ -49,11 +49,11 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <param name="newEvent">Данные создаваемого события</param>
     /// <returns></returns>
     [HttpPost]
-    [ProducesResponseType(typeof(Event), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(EventEntity), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<Event> Add(EventDto newEvent)
+    public ActionResult<EventEntity> Add(EventDto newEvent)
     {
-        var createdEvent = EventFromDto(newEvent);
+        var createdEvent = newEvent.ToEntity();
         return CreatedAtAction(
             nameof(GetById),
             new { id = createdEvent.Id },
@@ -68,12 +68,12 @@ public class EventsController(IEventService eventService) : ControllerBase
     /// <param name="newEvent">Данные обновленного события</param>
     /// <returns></returns>
     [HttpPut("{id}")]
-    [ProducesResponseType(typeof(Event), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(EventEntity), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<Event> Update(Guid id, EventDto newEvent)
+    public ActionResult<EventEntity> Update(Guid id, EventDto newEvent)
     {
-        var updatedEvent = eventService.Update(id, EventFromDto(newEvent));
+        var updatedEvent = eventService.Update(id, newEvent.ToEntity());
         if (updatedEvent == null)
         {
             return NotFoundDetails(id);
@@ -106,17 +106,5 @@ public class EventsController(IEventService eventService) : ControllerBase
             statusCode: StatusCodes.Status404NotFound,
             title: "Событие не найдено"
         );
-    }
-
-    private Event EventFromDto(EventDto sourceEvent)
-    {
-        return new Event()
-        {
-            Title = sourceEvent.Title ?? throw new ArgumentException("Title не может быть null", nameof(sourceEvent)),
-            Description = sourceEvent.Description,
-            StartAt = sourceEvent.StartAt ?? throw new ArgumentException("StartAt не может быть null", nameof(sourceEvent)),
-            EndAt = sourceEvent.EndAt ?? throw new ArgumentException("EndAt не может быть null", nameof(sourceEvent))
-
-        };
     }
 }

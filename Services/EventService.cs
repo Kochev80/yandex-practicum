@@ -8,27 +8,27 @@ namespace yandex_practicum.Services;
 /// </summary>
 public class EventService : IEventService
 {
-    private readonly ConcurrentDictionary<Guid, Event> _storage = new ();
+    private readonly ConcurrentDictionary<Guid, EventEntity> _storage = new ();
     
     /// <inheritdoc/>
-    public Event Add(Event eventItem)
+    public EventEntity Add(EventEntity item)
     {
-        return _storage.TryAdd(eventItem.Id, eventItem) 
-            ? eventItem 
+        return _storage.TryAdd(item.Id, item) 
+            ? item 
             : throw new InvalidOperationException("Неожиданная коллизия при вставке");
     }
 
     /// <inheritdoc/>
-    public Event? Update(Guid id, Event eventItem)
+    public EventEntity? Update(Guid id, EventEntity item)
     {
         while (_storage.TryGetValue(id, out var oldEvent))
         {
             var newEvent = oldEvent with
             {
-                Title = eventItem.Title,
-                Description = eventItem.Description,
-                StartAt = eventItem.StartAt,
-                EndAt = eventItem.EndAt,
+                Title = item.Title,
+                Description = item.Description,
+                StartAt = item.StartAt,
+                EndAt = item.EndAt,
             };
             if (_storage.TryUpdate(id, newEvent, oldEvent))
             {
@@ -41,17 +41,17 @@ public class EventService : IEventService
     /// <inheritdoc/>
     public bool Delete(Guid id)
     {
-        return _storage.TryRemove(id, out var eventItem);
+        return _storage.TryRemove(id, out var item);
     }
 
     /// <inheritdoc/>
-    public Event? GetById(Guid id)
+    public EventEntity? GetById(Guid id)
     {
         return _storage.GetValueOrDefault(id);
     }
 
     /// <inheritdoc/>
-    public IReadOnlyList<Event> GetAll()
+    public IReadOnlyList<EventEntity> GetAll()
     {
         return _storage.Values.ToList();
     }

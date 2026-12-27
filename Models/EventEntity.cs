@@ -1,11 +1,9 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace yandex_practicum.Models;
 
 /// <summary>
 /// Модель для событий
 /// </summary>
-public record Event
+public record EventEntity
 {
     /// <summary>
     /// ID события, создается 1 раз при создании записи
