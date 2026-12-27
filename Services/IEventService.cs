@@ -39,6 +39,6 @@ public interface IEventService
     /// <summary>
     /// Получение всех событий
     /// </summary>
-    /// <returns></returns>
+    /// <returns>Массив Event[]</returns>
     public IReadOnlyList<Event> GetAll();
 }
