@@ -1,5 +1,6 @@
 using System.Reflection;
 using yandex_practicum.Services;
+using yandex_practicum.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,7 @@ builder.Services.AddSwaggerGen(options =>
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
     options.IncludeXmlComments(xmlPath);
+    options.SchemaFilter<ProblemDetailsSchemaFilter>();
 });
 
 var app = builder.Build();
