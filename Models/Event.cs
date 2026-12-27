@@ -5,7 +5,7 @@ namespace yandex_practicum.Models;
 /// <summary>
 /// Модель для событий
 /// </summary>
-public record Event : IValidatableObject
+public record Event
 {
     /// <summary>
     /// ID события, создается 1 раз при создании записи
@@ -15,8 +15,7 @@ public record Event : IValidatableObject
     /// <summary>
     /// Название события (обязательно)
     /// </summary>
-    [Required(ErrorMessage = "Название обязательно")]
-    public string? Title { get; init; }
+    public required string Title { get; init; }
     
     /// <summary>
     /// Описание события
@@ -26,24 +25,10 @@ public record Event : IValidatableObject
     /// <summary>
     /// Дата начала (обязательно)
     /// </summary>
-    [Required(ErrorMessage = "Дата StartAt обязательна")]
-    public DateTime? StartAt { get; init; }
+    public required DateTime StartAt { get; init; }
     
     /// <summary>
     /// Дата окончания (обязательно)
     /// </summary>
-    [Required(ErrorMessage = "Дата EndAt обязательна")]
-    public DateTime? EndAt { get; init; }
-    
-    /// <inheritdoc/>
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (StartAt >= EndAt)
-        {
-            yield return new ValidationResult(
-                "Дата StartAt должна быть строго меньше EndAt",
-                [nameof(StartAt), nameof(EndAt)]
-            );
-        }
-    }
+    public required DateTime EndAt { get; init; }
 }

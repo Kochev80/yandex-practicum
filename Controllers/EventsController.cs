@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using yandex_practicum.DTOs;
 using yandex_practicum.Models;
 using yandex_practicum.Services;
 
@@ -50,12 +51,13 @@ public class EventsController(IEventService eventService) : ControllerBase
     [HttpPost]
     [ProducesResponseType(typeof(Event), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<Event> Add(Event newEvent)
+    public ActionResult<Event> Add(EventDto newEvent)
     {
+        var createdEvent = EventFromDto(newEvent);
         return CreatedAtAction(
             nameof(GetById),
-            new { id = newEvent.Id },
-            eventService.Add(newEvent)
+            new { id = createdEvent.Id },
+            eventService.Add(createdEvent)
         );
     }
 
@@ -69,9 +71,9 @@ public class EventsController(IEventService eventService) : ControllerBase
     [ProducesResponseType(typeof(Event), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public ActionResult<Event> Update(Guid id, Event newEvent)
+    public ActionResult<Event> Update(Guid id, EventDto newEvent)
     {
-        var updatedEvent = eventService.Update(id, newEvent);
+        var updatedEvent = eventService.Update(id, EventFromDto(newEvent));
         if (updatedEvent == null)
         {
             return NotFoundDetails(id);
@@ -104,5 +106,17 @@ public class EventsController(IEventService eventService) : ControllerBase
             statusCode: StatusCodes.Status404NotFound,
             title: "Событие не найдено"
         );
+    }
+
+    private Event EventFromDto(EventDto sourceEvent)
+    {
+        return new Event()
+        {
+            Title = sourceEvent.Title ?? throw new ArgumentException("Title не может быть null", nameof(sourceEvent)),
+            Description = sourceEvent.Description,
+            StartAt = sourceEvent.StartAt ?? throw new ArgumentException("StartAt не может быть null", nameof(sourceEvent)),
+            EndAt = sourceEvent.EndAt ?? throw new ArgumentException("EndAt не может быть null", nameof(sourceEvent))
+
+        };
     }
 }
